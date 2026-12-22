@@ -32,9 +32,11 @@ const REPORT_TOOL = {
   },
 };
 
+// MCC_DISABLE_WEB_FETCH=1 drops web_fetch: the API refuses it from sandboxed
+// callers (e.g. batch runs from a Claude Code cloud session); search still works.
 const TOOLS = [
   { type: 'web_search_20260209', name: 'web_search', max_uses: 5 },
-  { type: 'web_fetch_20260209', name: 'web_fetch', max_uses: 3 },
+  ...(process.env.MCC_DISABLE_WEB_FETCH ? [] : [{ type: 'web_fetch_20260209', name: 'web_fetch', max_uses: 3 }]),
   REPORT_TOOL,
 ];
 
